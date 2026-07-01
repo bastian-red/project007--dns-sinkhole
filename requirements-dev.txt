@@ -1,0 +1,7 @@
+-r requirements.txt
+# Test suite.
+pytest==9.1.1
+# Mock HTTP for the DoH and blocklist-updater tests.
+responses==0.26.1
+# Only needed to regenerate the dashboard screenshots in assets/ (samples/shoot).
+playwright==1.61.0

@@ -1,0 +1,37 @@
+# Starter blocklist for the DNS sinkhole (offline-usable).
+# Format: plain domains and *.wildcard entries. Comments start with #.
+# A wildcard blocks the domain and every subdomain. Grow this list with:
+#   python cli.py blocklist update
+#
+# --- Advertising ---
+*.doubleclick.net
+*.googlesyndication.com
+*.googleadservices.com
+*.google-analytics.com
+*.adservice.google.com
+*.ads.yahoo.com
+*.adnxs.com
+*.2mdn.net
+*.moatads.com
+*.rubiconproject.com
+*.pubmatic.com
+*.criteo.com
+*.taboola.com
+*.outbrain.com
+# --- Trackers / telemetry ---
+*.scorecardresearch.com
+*.quantserve.com
+*.hotjar.com
+*.mixpanel.com
+*.segment.io
+*.fullstory.com
+*.branch.io
+# --- Social widgets / tracking pixels ---
+*.connect.facebook.net
+*.pixel.facebook.com
+*.ads-twitter.com
+*.analytics.tiktok.com
+# --- Malware / phishing sample sinkholes (illustrative) ---
+malware-c2.example
+phishing-login.example
+*.badtracker.example

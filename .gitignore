@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+# Runtime data: SQLite query log and rotated logs.
+data/
+logs/
+*.db
+# Compiled blocklists fetched at runtime (the starter list is committed).
+blocklists/compiled.txt
+# Local-only docs.
+docs/

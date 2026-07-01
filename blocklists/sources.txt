@@ -1,0 +1,4 @@
+# Public blocklist sources fetched by `python cli.py blocklist update`.
+# One URL per line; comments start with #. These are well-known community lists.
+https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+https://raw.githubusercontent.com/AdguardTeam/AdguardDNS/master/AdguardDNS.txt

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DNS Sinkhole</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>DNS&nbsp;Sinkhole</h1>
+      <span class="sub">resolver on {{ config.host }}:{{ config.port }}</span>
+    </div>
+    <div class="conn" id="conn"><span class="pulse"></span> connecting…</div>
+  </header>
+
+  <section class="metrics">
+    <div class="metric">
+      <span class="label">Total queries</span>
+      <span class="value" id="m-total">0</span>
+    </div>
+    <div class="metric block">
+      <span class="label">Blocked</span>
+      <span class="value" id="m-blocked">0</span>
+      <span class="pct" id="m-blockrate">0%</span>
+    </div>
+    <div class="metric cache">
+      <span class="label">Cache hits</span>
+      <span class="value" id="m-cached">0</span>
+    </div>
+    <div class="metric alert">
+      <span class="label">Exfil alerts</span>
+      <span class="value" id="m-alerts">0</span>
+    </div>
+  </section>
+
+  <main class="grid">
+    <div class="card feed">
+      <div class="card-h"><h2>Live queries</h2><span class="hint">newest first</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>time</th><th>client</th><th>name</th><th>type</th><th>action</th><th>ms</th></tr></thead>
+          <tbody id="feed"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card chart">
+      <div class="card-h"><h2>Disposition</h2></div>
+      <canvas id="donut"></canvas>
+    </div>
+
+    <div class="card top">
+      <div class="card-h"><h2>Top blocked</h2></div>
+      <ol id="top-blocked" class="toplist"></ol>
+    </div>
+
+    <div class="card alerts">
+      <div class="card-h"><h2>Exfil / tunneling alerts</h2></div>
+      <ul id="alerts" class="alertlist"><li class="empty">No alerts yet.</li></ul>
+    </div>
+  </main>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
